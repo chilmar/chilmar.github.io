@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Pengucapan Huruf Tajwid</title>
+<meta name="claude:search" content="Halaman latihan pengucapan 28 huruf hijaiyah dengan hukum tajwid, lengkap dengan rekaman contoh bacaan untuk setiap baris. Pengguna menekan tombol putar di tiap baris, bisa memutar semua berurutan, memperlambat suara, dan menampilkan label hukum tajwid berwarna. Mirip lembar iqra atau buku latihan makharijul huruf versi digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1917);--ink:light-dark(#1d1d1b,#e8efed);--soft:light-dark(#5b6b68,#9fb5b1);--line:light-dark(#d5e1de,#28403b);--card:light-dark(#f3f7f6,#152420);--teal:#1f5f57;--tl:light-dark(#1f5f57,#6cc2b4);--play:light-dark(#e8f2f0,#1c332e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Lora',Georgia,serif;overflow-x:clip}
+.ar{font-family:'Scheherazade New',serif;direction:rtl;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:20px 16px 18px}
+header div{max-width:760px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px}
+header p{margin:0;font-size:15px;opacity:.92}
+</style>
+<header><div>
+<h1>Latihan pengucapan huruf dengan hukum tajwid</h1>
+<p>28 baris huruf hijaiyah. Tekan ▶ untuk mendengar contoh bacaan Pak Samsudin, lalu tirukan.</p>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{font:600 15px 'Lora',serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--tl);background:var(--bg);color:var(--tl);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--tl);color:var(--bg)}
+.bar button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#now{flex-basis:100%;font-size:13px;color:var(--soft);min-height:1.2em}
+</style>
+<nav class="bar"><div>
+<button id="all" type="button" aria-pressed="false">▶ Putar semua</button>
+<button id="slow" type="button" aria-pressed="false">Pelan 0,75×</button>
+<button id="hk" type="button" aria-pressed="false">Tampilkan hukum</button>
+<span id="now"></span>
+</div></nav>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:14px 16px 32px}
+.row{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-bottom:12px}
+.row.on{border-color:var(--tl);box-shadow:0 0 0 2px var(--tl) inset}
+.hd{display:flex;align-items:center;gap:10px}
+.no{font-weight:700;font-size:13px;color:var(--soft);width:24px}
+.nm{flex:1;font-weight:700;font-size:17px}
+.nm .ar{font-size:28px;font-weight:700;margin-left:10px;color:var(--tl)}
+.pl{width:52px;height:52px;border-radius:50%;border:0;background:var(--tl);color:var(--bg);font-size:20px;cursor:pointer;flex:none}
+.pl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lab{display:none;font:700 12px 'Lora',serif;color:#fff;border-radius:6px;padding:2px 8px;margin-top:6px;width:max-content}
+.show .lab{display:block}
+.a{font-size:31px;line-height:1.9;text-align:center;display:flex;justify-content:space-around;flex-wrap:wrap;gap:0 10px;margin-top:4px}
+.b{font-size:25px;line-height:1.9;text-align:center;border-top:1px dashed var(--line);margin-top:2px;padding-top:2px}
+.b>span{display:block}
+.show .tw{color:var(--hc)}
+</style>
+<main id="list"></main>
+
+<style>
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--soft)}
+footer h2{font-size:18px;color:var(--tl);margin:0 0 6px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<footer>
+<h2>Cara berlatih</h2>
+<p>Baca empat kata pertama dengan jeda singkat. Baris di bawahnya dibaca bersambung, karena di situ tanwin bertemu huruf baris itu sendiri. Tekan <b>Tampilkan hukum</b> untuk melihat hukum tanwin di setiap baris:</p>
+<div class="lg" id="lg"></div>
+</footer>
+
+<script>
+{
+const FA="\u064E",KA="\u0650",DA="\u064F",SK="\u0652",FT="\u064B";
+const L=[["ء","Hamzah","hamzah"],["ب","Ba","ba"],["ت","Ta","ta"],["ث","Tsa","tsa"],["ج","Jim","jim"],["ح","Ha","ha"],["خ","Kha","kha"],["د","Dal","dal"],["ذ","Dzal","dzal"],["ر","Ra","ra"],["ز","Zai","zai"],["س","Sin","sin"],["ش","Syin","syin"],["ص","Shad","shad"],["ض","Dhad","dhad"],["ط","Tha","tha"],["ظ","Zha","zha"],["ع","'Ain","ain"],["غ","Ghain","ghain"],["ف","Fa","fa"],["ق","Qaf","qaf"],["ك","Kaf","kaf"],["ل","Lam","lam"],["م","Mim","mim"],["ن","Nun","nun"],["و","Wau","wau"],["ه","Ha","haa"],["ي","Ya","ya"]];
+const HK={izhar:["Izhar halqi","#1d6fa5"],ikhfa:["Ikhfa' haqiqi","#2b7a45"],iqlab:["Iqlab","#b0302a"],idgb:["Idgham bighunnah","#7a3c99"],idgbl:["Idgham bilaghunnah","#b8560f"]};
+const hk=X=>"ءهعحغخ".includes(X)?"izhar":"ينمو".includes(X)?"idgb":"لر".includes(X)?"idgbl":X==="ب"?"iqlab":"ikhfa";
+function row(X){
+ if(X==="ء")return["ءَا","إِي","أُو","أَأْ","أُوأً أَنِ","أَأْنَ","مِنَ الْمُؤْنِ","مَئِيئًا أَنِئًا"];
+ const r=[X+FA+"ا",X+KA+"ي",X+DA+"و","أ"+FA+X+SK,`${X}${DA}و${X}${FT}ا ${X}${FA}ن${KA}`,`${X}${FA}${X}${SK}ن${FA}`,`مِنَ الْمُ${X}${SK}نِ`,`مَ${X}${KA}ي${X}${FT}ا ${X}${FA}نِ${X}${FT}ا`];
+ if(X==="ن"){r[5]="نَنَّ";r[6]="مِنَ الْمُنِّ"}
+ return r;
+}
+const pad=n=>String(n).padStart(2,"0");
+document.getElementById("list").innerHTML=L.map(([X,nm,f],i)=>{
+ const r=row(X),[hn,hc]=HK[hk(X)];
+ return `<section class="row" id="r${i}" style="border-left-color:${hc};--hc:${hc}">
+ <div class="hd"><span class="no">${pad(i+1)}</span><span class="nm">${nm}<span class="ar">${X}</span></span>
+ <button class="pl" type="button" data-i="${i}" aria-label="Putar contoh bacaan baris ${nm}">▶</button></div>
+ <div class="lab" style="background:${hc}">${hn}</div>
+ <div class="a ar">${r.slice(0,4).map(w=>`<span>${w}</span>`).join("")}</div>
+ <div class="b ar"><span><span class="tw">${r[4]}</span> ${r[5]}</span><span>${r[6]}</span><span class="tw">${r[7]}</span></div>
+ </section>`}).join("");
+document.getElementById("lg").innerHTML=Object.values(HK).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+
+const au=new Audio();au.preload="none";
+let cur=-1,seq=false,rate=1;
+const st={hk:false,slow:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem("latihan-tajwid")||"{}"))}catch(e){}
+const now=document.getElementById("now"),btnAll=document.getElementById("all");
+function mark(){
+ document.querySelectorAll(".row").forEach((r,i)=>r.classList.toggle("on",i===cur&&!au.paused));
+ document.querySelectorAll(".pl").forEach((b,i)=>b.textContent=(i===cur&&!au.paused)?"❚❚":"▶");
+ btnAll.setAttribute("aria-pressed",seq&&!au.paused);btnAll.textContent=seq&&!au.paused?"■ Berhenti":"▶ Putar semua";
+ now.textContent=cur>=0&&!au.paused?`Sedang diputar: ${pad(cur+1)} ${L[cur][1]}`:"";
+}
+async function play(i){
+ cur=i;au.src=`audio/${pad(i+1)}-${L[i][2]}.mp3`;au.playbackRate=rate;
+ try{await au.play()}catch(e){now.textContent="Suara tidak bisa diputar. Coba tekan ▶ sekali lagi."}
+ if(seq)document.getElementById("r"+i).scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+ mark();
+}
+document.getElementById("list").addEventListener("click",e=>{
+ const b=e.target.closest(".pl");if(!b)return;const i=+b.dataset.i;seq=false;
+ if(i===cur&&!au.paused){au.pause();mark()}else play(i);
+});
+btnAll.addEventListener("click",()=>{if(seq&&!au.paused){seq=false;au.pause();mark()}else{seq=true;play(cur>=0&&cur<27&&au.paused&&au.currentTime>0?cur:0)}});
+au.addEventListener("ended",()=>{if(seq&&cur<27)setTimeout(()=>seq&&play(cur+1),900);else{seq=false;mark()}});
+au.addEventListener("pause",mark);au.addEventListener("play",mark);
+function apply(){
+ rate=st.slow?0.75:1;au.playbackRate=rate;
+ document.getElementById("slow").setAttribute("aria-pressed",st.slow);
+ document.getElementById("hk").setAttribute("aria-pressed",st.hk);
+ document.getElementById("hk").textContent=st.hk?"Sembunyikan hukum":"Tampilkan hukum";
+ document.getElementById("list").classList.toggle("show",st.hk);
+ try{localStorage.setItem("latihan-tajwid",JSON.stringify(st))}catch(e){}
+}
+document.getElementById("slow").addEventListener("click",()=>{st.slow=!st.slow;apply()});
+document.getElementById("hk").addEventListener("click",()=>{st.hk=!st.hk;apply()});
+apply();
+}
+</script>
+</body>
+</html>
